@@ -47,9 +47,3 @@ function dash:dev() {
   pdl dashboard deploy development --app=billing-dashboard -b "$branch" --use-athena
 }
 
-# Run claude inside the claude-personal sbx sandbox.
-# sbx already runs claude in bypass-permissions mode — the microVM is the blast radius.
-function csbx() {
-  sbx run --template claude-personal:latest claude "$@"
-}
-
