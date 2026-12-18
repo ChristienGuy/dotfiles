@@ -23,26 +23,12 @@ Brewfiles: `Brewfile` (every machine) + `Brewfile.personal` / `Brewfile.work`.
 ## New machine
 
 ```bash
-# 1. Homebrew, then clone
-git clone git@github.com:ChristienGuy/dotfiles.git ~/dotfiles && cd ~/dotfiles
-
-# 2. Record machine type (writes ~/.config/dotfiles/machine)
-make setup MACHINE=personal   # or work
-
-# 3. Apps + CLIs (olets/tap provides zsh-test-runner, needed by the pre-commit hook)
-brew trust olets/tap
-make brew
-
-# 4. Move aside anything stow would collide with
-for f in ~/.zshrc ~/.zprofile ~/.gitconfig; do [ -f $f ] && [ ! -L $f ] && mv $f $f.backup; done
-
-# 5. Per-machine files (not tracked), then stow
-$EDITOR ~/.gitconfig.local    # see below
-make install
-
-# 6. gh-stack
-gh extension install github/gh-stack
+curl -fsSL https://raw.githubusercontent.com/ChristienGuy/dotfiles/main/bootstrap.sh | bash -s -- personal   # or work
 ```
+
+`bootstrap.sh` installs Command Line Tools + Homebrew, clones to `~/dotfiles`, records the machine type, runs `make brew`, logs in to GitHub, creates an SSH key and adds it for login + signing, writes `~/.gitconfig.local`, moves colliding files to `*.pre-dotfiles`, runs `make install`, installs gh-stack + Claude Code, and (personal) sets a global Node LTS via mise. Safe to re-run; each step skips when done. Prints what's left to do by hand.
+
+Before `main` has it: `DOTFILES_BRANCH=<branch>` and fetch `bootstrap.sh` from that branch.
 
 ## Per-machine files (not tracked)
 

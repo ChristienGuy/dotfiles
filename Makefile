@@ -2,7 +2,8 @@ SHELL := /bin/zsh
 
 # Machine type (personal | work), written once by `make setup MACHINE=...`.
 MACHINE_FILE := $(HOME)/.config/dotfiles/machine
-MACHINE ?= $(shell cat $(MACHINE_FILE) 2>/dev/null)
+# Accepts MACHINE= or machine=, any case; falls back to the recorded type.
+override MACHINE := $(shell printf '%s' '$(or $(MACHINE),$(machine),$(shell cat $(MACHINE_FILE) 2>/dev/null))' | tr '[:upper:]' '[:lower:]')
 
 # Stow packages that mirror $HOME
 HOME_PACKAGES := zsh starship git
@@ -35,7 +36,7 @@ help:
 	@echo "Claude packages -> $(CLAUDE_DIR): $(CLAUDE_PACKAGES)"
 
 setup:
-	@case "$(MACHINE)" in personal|work) ;; *) echo "usage: make setup MACHINE=personal|work"; exit 1 ;; esac
+	@case "$(MACHINE)" in personal|work) ;; *) echo "usage: make setup MACHINE=personal|work (got '$(MACHINE)')"; exit 1 ;; esac
 	@mkdir -p $(dir $(MACHINE_FILE))
 	@echo "$(MACHINE)" > $(MACHINE_FILE)
 	@echo "==> machine = $(MACHINE)"
