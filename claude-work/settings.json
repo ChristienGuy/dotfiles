@@ -1,4 +1,7 @@
 {
+  "env": {
+    "PLAYWRIGHT_MCP_HEADLESS": "true"
+  },
   "permissions": {
     "defaultMode": "auto"
   },
@@ -25,15 +28,52 @@
           }
         ]
       }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f '/Users/christien.guy/.claude/skills/impeccable/scripts/impeccable' ] || '/Users/christien.guy/.claude/skills/impeccable/scripts/impeccable' hook",
+            "timeout": 5,
+            "statusMessage": "Preparing build session"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f '/Users/christien.guy/.claude/skills/impeccable/scripts/impeccable' ] || '/Users/christien.guy/.claude/skills/impeccable/scripts/impeccable' hook",
+            "timeout": 5,
+            "statusMessage": "Checking UI changes"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f '/Users/christien.guy/.claude/skills/impeccable/scripts/impeccable' ] || '/Users/christien.guy/.claude/skills/impeccable/scripts/impeccable' hook",
+            "timeout": 30,
+            "statusMessage": "Design deep pass"
+          }
+        ]
+      }
     ]
   },
   "statusLine": {
     "type": "command",
-    "command": "bash /Users/christien.guy/.claude/statusline-command.sh"
+    "command": "bash ~/.claude/statusline-command.sh"
   },
   "enabledPlugins": {
     "frontend-design@claude-plugins-official": true,
-    "context7@claude-plugins-official": true,
+    "context7@claude-plugins-official": false,
     "superpowers@claude-plugins-official": true,
     "code-review@claude-plugins-official": false,
     "feature-dev@claude-plugins-official": false,
@@ -43,13 +83,13 @@
     "typescript-lsp@claude-plugins-official": false,
     "figma@claude-plugins-official": true,
     "pr-review-toolkit@claude-plugins-official": false,
-    "linear@claude-plugins-official": true,
+    "linear@claude-plugins-official": false,
     "slack@claude-plugins-official": true,
     "skill-creator@claude-plugins-official": false,
     "security-guidance@claude-plugins-official": true,
     "sentry@claude-plugins-official": false,
     "github@claude-plugins-official": false,
-    "notion@claude-plugins-official": true,
+    "notion@claude-plugins-official": false,
     "claude-md-management@claude-plugins-official": false,
     "paddle-shared@paddle-claude-plugin-marketplace": true,
     "honeycomb@honeycomb-plugins": false,
@@ -58,7 +98,10 @@
     "paddle-go-backend@paddle-claude-plugin-marketplace": true,
     "paper-desktop@paper": true,
     "mattpocock-skills@claude-plugins-official": true,
-    "paddle-infra@paddle-claude-plugin-marketplace": true
+    "paddle-infra@paddle-claude-plugin-marketplace": true,
+    "impeccable@impeccable": true,
+    "superpowers@paddle-claude-plugin-marketplace": true,
+    "paddle-alerts@paddle-claude-plugin-marketplace": true
   },
   "extraKnownMarketplaces": {
     "paddle-claude-plugin-marketplace": {
@@ -73,10 +116,21 @@
         "source": "github",
         "repo": "paper-design/agent-plugins"
       }
+    },
+    "impeccable": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/pbakaus/impeccable.git"
+      }
     }
   },
   "outputStyle": "STE",
   "effortLevel": "high",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": "auto"
+    }
+  },
   "tui": "fullscreen",
   "voice": {
     "enabled": true,
@@ -86,5 +140,6 @@
   "preferredNotifChannel": "auto",
   "autoCompactEnabled": true,
   "skipAutoPermissionPrompt": true,
-  "voiceEnabled": true
+  "voiceEnabled": true,
+  "description": "Impeccable design detector: immediate-tier checks after Edit/Write on UI files, full-rule deep pass on Stop."
 }

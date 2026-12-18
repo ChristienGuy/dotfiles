@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude-personal/hooks/enforce-ssh.sh"
+            "command": "\"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/enforce-ssh.sh\""
           },
           {
             "type": "command",
@@ -18,7 +18,7 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "bash /Users/christien.guy/.claude/statusline-command.sh"
+    "command": "bash \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/statusline-command.sh\""
   },
   "enabledPlugins": {
     "frontend-design@claude-plugins-official": true,
