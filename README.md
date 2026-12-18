@@ -1,86 +1,74 @@
 # dotfiles
 
-Personal dotfiles for zsh, Claude Code, and Starship — managed with [GNU Stow](https://www.gnu.org/software/stow/).
-
-Each top-level directory (`zsh/`, `claude/`, `starship/`) is a **stow package** whose contents mirror the target layout in `$HOME`. Running `stow <pkg>` creates symlinks from the package into `$HOME`.
+Dotfiles for zsh, git, Starship and Claude Code, managed with [GNU Stow](https://www.gnu.org/software/stow/). One repo, two machine types: `personal` and `work`.
 
 ## Packages
 
-### `zsh/`
-Zsh config, sourced from `~/.zshrc` which lives in the repo.
+Home packages (contents mirror `$HOME`):
 
-- **`.zshrc`** — entry point. Sources `.zsh_core`, sets PATH, then sources `~/.zshrc.local` for machine-specific stuff (not tracked).
-- **`.zsh/.zsh_core`** — main config: history, Starship, fzf, zoxide, antidote, `grb-sign`, NVM.
-- **`.zsh/.zsh_aliases`** — aliases (`cod`, `curs`, git shortcuts, branch helpers).
-- **`.zsh/.zsh_functions`** — functions (`fsb`, `fsbd`, `fslog` — fzf-based git branch helpers).
-- **`.zsh/.zsh_plugins.txt`** — antidote plugin list.
-- **`.zsh/*.test.zsh`** — ztr tests (not symlinked into `$HOME`; run via `make test`).
+- **`zsh/`** — `.zshrc`, `.zprofile`, `.zsh/` (core, aliases, functions, antidote plugins, ztr tests). Tool PATH blocks (pnpm, bun, vite-plus, mole) are no-ops when the tool is absent. Node/Python via mise if installed, else nvm.
+- **`git/`** — shared `.gitconfig` (name, SSH signing, `zed --wait`); includes `~/.gitconfig.local`.
+- **`starship/`** — `~/.config/starship.toml`.
 
-### `claude/`
-Global Claude Code config. Per-project state, sessions, history, and plugins are intentionally gitignored.
+Claude packages (contents mirror `~/.claude`):
 
-- **`.claude/CLAUDE.md`** — global instructions Claude reads on every session.
-- **`.claude/settings.json`** — permissions, hooks, env.
-- **`.claude/keybindings.json`** — custom keybindings.
-- **`.claude/statusline-command.sh`** — custom status line script.
-- **`.claude/hooks/`** — custom hook scripts.
+- **`claude-common/`** — `CLAUDE.common.md` (Welsh, gh-stack, git writing style), statusline, keybindings, hooks, output styles.
+- **`claude-personal/`** — `CLAUDE.md` (Miniban workflow, RTK) + `settings.json`.
+- **`claude-work/`** — `CLAUDE.md` (Linear workflow) + `settings.json`.
 
-### `starship/`
-Starship prompt config at the default location (`~/.config/starship.toml`).
+Each machine's `CLAUDE.md` imports `@~/.claude/CLAUDE.common.md`.
 
-## Install (new machine)
+Brewfiles: `Brewfile` (every machine) + `Brewfile.personal` / `Brewfile.work`.
+
+## New machine
 
 ```bash
-# 1. Clone
-git clone git@github.com:ChristienGuy/dotfiles.git ~/dotfiles
-cd ~/dotfiles
+# 1. Homebrew, then clone
+git clone git@github.com:ChristienGuy/dotfiles.git ~/dotfiles && cd ~/dotfiles
 
-# 2. Install prereqs (see table below)
-brew install stow antidote starship fzf zoxide zsh-test-runner
+# 2. Record machine type (writes ~/.config/dotfiles/machine)
+make setup MACHINE=personal   # or work
 
-# 3. Back up anything that would collide
-mv ~/.zshrc ~/.zshrc.backup 2>/dev/null || true
+# 3. Apps + CLIs (olets/tap provides zsh-test-runner, needed by the pre-commit hook)
+brew trust olets/tap
+make brew
 
-# 4. Stow everything into $HOME
+# 4. Move aside anything stow would collide with
+for f in ~/.zshrc ~/.zprofile ~/.gitconfig; do [ -f $f ] && [ ! -L $f ] && mv $f $f.backup; done
+
+# 5. Per-machine files (not tracked), then stow
+$EDITOR ~/.gitconfig.local    # see below
 make install
 
-# 5. (Optional) create machine-specific overrides
-touch ~/.zshrc.local
+# 6. gh-stack
+gh extension install github/gh-stack
+```
+
+## Per-machine files (not tracked)
+
+| File | Holds |
+|------|-------|
+| `~/.gitconfig.local` | `user.email`, `user.signingkey`, `includeIf` blocks |
+| `~/.zshrc.local` | tokens, machine-only PATHs (pyenv, Herd) |
+| `~/.zprofile.local` | login env (e.g. `GITHUB_ACCESS_TOKEN`) |
+
+`~/.gitconfig.local` example:
+
+```ini
+[user]
+	email = you@example.com
+	signingkey = /Users/<you>/.ssh/id_ed25519.pub
 ```
 
 ## Usage
 
 ```bash
-make install           # stow all packages
-make install-zsh       # stow just the zsh package
-make uninstall         # remove all symlinks
-make uninstall-zsh     # remove just the zsh symlinks
-make restow            # re-stow everything (fixes stale links after reorg)
-make lint              # zsh -n syntax check
-make test              # run ztr tests
-make check             # lint + test
-make help              # show all targets
+make help       # targets + current machine/packages
+make install    # stow home + Claude packages
+make restow     # fix stale links
+make uninstall  # remove links
+make brew       # brew bundle for this machine
+make check      # zsh lint + ztr tests
 ```
 
-## Machine-specific config: `~/.zshrc.local`
-
-The tracked `.zshrc` ends with:
-
-```zsh
-[ -f ~/.zshrc.local ] && source ~/.zshrc.local
-```
-
-Anything machine-specific — tool-specific PATHs, pyenv versions, Herd/PHP config, vite-plus env, API keys for local tooling — goes in `~/.zshrc.local`, which is **not tracked**.
-
-## Prereqs
-
-| Tool | Purpose | Install |
-|------|---------|---------|
-| **stow** | Symlink manager (this repo depends on it) | `brew install stow` |
-| **antidote** | Zsh plugin manager | `brew install antidote` |
-| **gh-stack** | Stacked branches/PRs (`gs` alias) | `gh extension install github/gh-stack` |
-| **starship** | Prompt | `brew install starship` |
-| **fzf** | Fuzzy finder (used by `fsb` branch picker) | `brew install fzf` |
-| **zoxide** | Smart directory jumper (`z`, `zi`) | `brew install zoxide` |
-| **zsh-test-runner** | `make test` runs ztr | `brew install zsh-test-runner` |
-| **nvm** | Node version manager (optional) | [nvm install](https://github.com/nvm-sh/nvm#installing-and-updating) |
+Migration-only (work Mac, until the personal Mac takes over): `make claude-personal-overlap` stows `claude-common` + `claude-personal` into `~/.claude-personal`; `make claude-personal-overlap-remove` undoes it.

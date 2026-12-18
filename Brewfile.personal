@@ -1,0 +1,26 @@
+# Personal machine only. Installed on top of Brewfile.
+
+tap "cameroncooke/axe"
+
+# Runtimes: mise for Node/Python (bun + rustup via their own installers)
+brew "mise"
+
+# Pobi / iOS
+brew "neonctl"
+brew "cocoapods"
+brew "fastlane"
+brew "cameroncooke/axe/axe"
+mas "Xcode", id: 497799835
+
+# Apps
+cask "qobuz"
+cask "signal"
+cask "whatsapp"
+cask "steam"
+cask "tailscale-app"
+cask "adobe-creative-cloud"  # Lightroom
+cask "handbrake-app"
+
+# Not in Homebrew, install by hand:
+# - Miniban: own build
+# - agent-workspace: build from personal mirror (see Miniban LAPT-2)
