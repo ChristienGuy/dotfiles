@@ -14,16 +14,6 @@
           }
         ]
       }
-    ],
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude-personal/hooks/paper-relay.sh"
-          }
-        ]
-      }
     ]
   },
   "statusLine": {

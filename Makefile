@@ -9,7 +9,7 @@ ZSH_DIR := zsh/.zsh
 SOURCE_FILES := $(ZSH_DIR)/.zsh_core $(ZSH_DIR)/.zsh_aliases $(ZSH_DIR)/.zsh_functions
 TEST_FILES := $(wildcard $(ZSH_DIR)/.*.test.zsh)
 
-.PHONY: help install uninstall restow lint test check sbx
+.PHONY: help install uninstall restow lint test check
 
 help:
 	@echo "Usage:"
@@ -21,7 +21,6 @@ help:
 	@echo "  make lint              zsh -n syntax check on source files"
 	@echo "  make test              Run ztr tests"
 	@echo "  make check             lint + test"
-	@echo "  make sbx               Build the sbx image (~/.claude-personal)"
 	@echo ""
 	@echo "Packages: $(PACKAGES)"
 
@@ -68,6 +67,3 @@ test:
 	exit $$fail
 
 check: lint test
-
-sbx:
-	@sbx/claude/build.sh
