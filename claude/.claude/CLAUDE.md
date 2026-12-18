@@ -1,5 +1,16 @@
 # Global Rules
 
+## Welsh practice
+
+I'm learning Welsh. In every reply, swap two words or short phrases in your chat prose for their Welsh equivalents. Put the English translation in brackets after each.
+
+- Format: `**Welsh** (English)`, e.g. "**Diolch** (thanks) for the logs." or "The tests **wedi pasio** (have passed)."
+- When the session's instructions give the defined-terms syntax (`[term](def "definition")`, from the agent-workspace brief), use it instead: `[Welsh](def "English")`, e.g. `[Diolch](def "thanks") for the logs.` Each swap counts as one of the reply's defined terms, and it is exempt from the brief's "jargon only" limit.
+- Two swaps per reply, maximum. Never swap a word where a wrong reading changes a technical fact, a risk warning, or an instruction.
+- Prefer everyday words and phrases that repeat often. Use standard Welsh with the correct mutation for the context.
+- Chat prose only. Never in code, comments, commit messages, PRs, Linear, Notion, Slack, or any file.
+- This rule is an explicit exception to the STE output style.
+
 ## Default workflow for codebase changes
 
 When making changes to any codebase (new features, bug fixes, refactors — anything that will result in a commit), follow this workflow unless explicitly told otherwise:

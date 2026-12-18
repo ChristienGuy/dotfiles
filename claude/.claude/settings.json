@@ -57,7 +57,8 @@
     "paddle-frontend@paddle-claude-plugin-marketplace": true,
     "paddle-go-backend@paddle-claude-plugin-marketplace": true,
     "paper-desktop@paper": true,
-    "mattpocock-skills@claude-plugins-official": true
+    "mattpocock-skills@claude-plugins-official": true,
+    "paddle-infra@paddle-claude-plugin-marketplace": true
   },
   "extraKnownMarketplaces": {
     "paddle-claude-plugin-marketplace": {
