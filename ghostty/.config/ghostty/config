@@ -1,0 +1,14 @@
+# Font rules
+font-family = "Fira Code Nerd Font"
+font-size = 14
+font-thicken = false
+
+window-title-font-family = "Operator Mono Lig"
+
+# adjust-cell-height = 40%
+adjust-cell-width = 8%
+
+theme = Night Owl
+
+# Unbind cmd+enter (fullscreen) so Claude Code can use it for submit
+keybind = cmd+enter=unbind

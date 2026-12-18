@@ -27,6 +27,7 @@ cask "1password-cli"
 # Apps
 cask "1password"
 cask "ghostty"
+cask "font-fira-code-nerd-font"  # ghostty config; Operator Mono Lig (paid) is manual
 cask "zed"
 cask "raycast"
 cask "rectangle"

@@ -6,7 +6,7 @@ MACHINE_FILE := $(HOME)/.config/dotfiles/machine
 override MACHINE := $(shell printf '%s' '$(or $(MACHINE),$(machine),$(shell cat $(MACHINE_FILE) 2>/dev/null))' | tr '[:upper:]' '[:lower:]')
 
 # Stow packages that mirror $HOME
-HOME_PACKAGES := zsh starship git
+HOME_PACKAGES := zsh starship git ghostty
 # Claude packages: contents mirror ~/.claude
 CLAUDE_DIR := $(HOME)/.claude
 CLAUDE_PACKAGES := claude-common claude-$(MACHINE)

@@ -9,6 +9,7 @@ Home packages (contents mirror `$HOME`):
 - **`zsh/`** — `.zshrc`, `.zprofile`, `.zsh/` (core, aliases, functions, antidote plugins, ztr tests). Tool PATH blocks (pnpm, bun, vite-plus, mole) are no-ops when the tool is absent. Node/Python via mise if installed, else nvm.
 - **`git/`** — shared `.gitconfig` (name, SSH signing, `zed --wait`); includes `~/.gitconfig.local`.
 - **`starship/`** — `~/.config/starship.toml`.
+- **`ghostty/`** — `~/.config/ghostty/` (config + NightOwlDark theme). Fonts: Fira Code Nerd Font (Brewfile), Operator Mono Lig (manual).
 
 Claude packages (contents mirror `~/.claude`):
 

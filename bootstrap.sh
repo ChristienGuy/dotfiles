@@ -148,7 +148,7 @@ else
 fi
 
 step "Move aside files stow would collide with"
-for f in .zshrc .zprofile .gitconfig .config/starship.toml \
+for f in .zshrc .zprofile .gitconfig .config/starship.toml .config/ghostty/config \
   .claude/settings.json .claude/CLAUDE.md .claude/keybindings.json; do
   target="$HOME/$f"
   if [ -e "$target" ] && [ ! -L "$target" ]; then
@@ -187,5 +187,5 @@ step "Done. Still manual:"
 cat <<EOF
     - Open a new terminal (picks up .zprofile / .zshrc)
     - Sign in: 1Password, App Store (then 'make brew' if App Store items failed)
-    - Not in Homebrew: QK Config, stk (build from ChristienGuy/stk)$( [ "$MACHINE" = personal ] && printf ', Miniban, agent-workspace')
+    - Not in Homebrew: Operator Mono Lig font, QK Config, stk (build from ChristienGuy/stk)$( [ "$MACHINE" = personal ] && printf ', Miniban, agent-workspace')
 EOF
