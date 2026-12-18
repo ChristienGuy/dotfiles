@@ -45,8 +45,8 @@ machine:
 	@case "$(MACHINE)" in personal|work) ;; *) echo "Machine type unset. Run: make setup MACHINE=personal|work"; exit 1 ;; esac
 
 brew: machine
-	brew bundle --file=Brewfile
-	brew bundle --file=Brewfile.$(MACHINE)
+	@# One bundle run, so App Store / password prompts happen once.
+	cat Brewfile Brewfile.$(MACHINE) | brew bundle --file=-
 
 install: machine
 	@for pkg in $(HOME_PACKAGES); do echo "==> stow $$pkg -> ~"; $(STOW) --target=$(HOME) $$pkg; done

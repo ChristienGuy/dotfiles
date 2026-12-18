@@ -31,6 +31,15 @@ case "$MACHINE" in
   *) die "usage: bootstrap.sh personal|work (got '${1:-}')" ;;
 esac
 
+step "Admin password (asked once, kept fresh until this script exits)"
+# shellcheck disable=SC2024 # redirect is for the prompt, not sudo
+sudo -v </dev/tty
+while true; do
+  sudo -n true
+  sleep 50
+  kill -0 "$$" 2>/dev/null || exit
+done 2>/dev/null &
+
 step "Command Line Tools"
 if xcode-select -p >/dev/null 2>&1; then
   skip "installed"
@@ -58,6 +67,21 @@ cd "$DOTFILES_DIR"
 
 step "Machine type: $MACHINE"
 make setup MACHINE="$MACHINE"
+
+step "App Store sign-in"
+# mas can't sign in on current macOS. Sign in once in the App Store app before the bundle runs.
+brew list mas >/dev/null 2>&1 || brew install mas
+missing_apps=0
+# shellcheck disable=SC2013 # ids are single words
+for id in $(grep -ho 'id: [0-9]*' Brewfile "Brewfile.$MACHINE" | awk '{print $2}'); do
+  mas list 2>/dev/null | grep -q "^ *$id " || missing_apps=1
+done
+if [ "$missing_apps" = 0 ]; then
+  skip "all App Store apps installed"
+else
+  open -a "App Store"
+  ask "Sign in to the App Store app (if not already), then press Enter. " >/dev/null
+fi
 
 step "Homebrew packages (Brewfile + Brewfile.$MACHINE)"
 # zsh-test-runner comes from olets/tap, which Homebrew refuses until trusted.
