@@ -19,7 +19,7 @@ ZSH_DIR := zsh/.zsh
 SOURCE_FILES := $(ZSH_DIR)/.zsh_core $(ZSH_DIR)/.zsh_aliases $(ZSH_DIR)/.zsh_functions
 TEST_FILES := $(wildcard $(ZSH_DIR)/.*.test.zsh)
 
-.PHONY: help setup machine brew install uninstall restow claude-personal-overlap claude-personal-overlap-remove lint test check
+.PHONY: help setup machine brew install uninstall restow claude-personal-overlap claude-personal-overlap-remove lint links test check
 
 help:
 	@echo "Usage:"
@@ -29,7 +29,7 @@ help:
 	@echo "  make uninstall                     Unstow everything"
 	@echo "  make restow                        Re-stow everything (fixes stale links)"
 	@echo "  make claude-personal-overlap       Work Mac only: stow personal Claude into ~/.claude-personal"
-	@echo "  make check                         zsh lint + tests"
+	@echo "  make check                         zsh lint, dangling symlinks, tests"
 	@echo ""
 	@echo "Machine: $(or $(MACHINE),<unset>)"
 	@echo "Home packages: $(HOME_PACKAGES)"
@@ -79,6 +79,12 @@ lint:
 	done; \
 	[ $$fail -eq 0 ] && echo "All files passed syntax check."
 
+links:
+	@echo "==> Checking tracked symlinks..."
+	@dangling=$$(git ls-files | while IFS= read -r f; do [ -L "$$f" ] && [ ! -e "$$f" ] && echo "$$f -> $$(readlink "$$f")"; done; true); \
+	if [ -n "$$dangling" ]; then echo "Dangling symlinks:"; echo "$$dangling"; exit 1; fi; \
+	echo "No dangling symlinks."
+
 test:
 	@echo "==> Running tests (ztr)..."
 	@fail=0; \
@@ -89,4 +95,4 @@ test:
 	done; \
 	exit $$fail
 
-check: lint test
+check: lint links test
