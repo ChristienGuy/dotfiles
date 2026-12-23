@@ -13,7 +13,6 @@ brew "olets/tap/zsh-test-runner"
 # Dev CLI
 brew "gh"
 brew "rtk"
-brew "skillshare"
 brew "tig"
 brew "yq"
 brew "actionlint"
