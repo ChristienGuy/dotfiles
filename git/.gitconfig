@@ -1,0 +1,12 @@
+[user]
+	name = Christien Guy
+[commit]
+	gpgsign = true
+[gpg]
+	format = ssh
+[core]
+	editor = zed --wait
+
+# Per machine, not tracked: user.email, user.signingkey, includeIf blocks.
+[include]
+	path = ~/.gitconfig.local

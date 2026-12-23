@@ -1,0 +1,21 @@
+# Work (Paddle) machine only. Installed on top of Brewfile.
+
+tap "paddlehq/tooling"
+
+brew "paddlehq/tooling/pdl"
+brew "php"
+brew "pyenv"
+brew "python@3.12"
+
+cask "docker-desktop"
+cask "session-manager-plugin"
+cask "ngrok"
+
+# Apps
+cask "slack"
+cask "linear-linear"
+cask "miro"
+cask "postman"
+
+# IT-managed, not installed here: Okta Verify, SentinelOne, Island, Cloudflare WARP, Iru Self Service.
+# Google Docs/Sheets/Slides: Chrome apps.

@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude-personal/hooks/enforce-ssh.sh"
+            "command": "\"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/enforce-ssh.sh\""
           },
           {
             "type": "command",
@@ -14,26 +14,15 @@
           }
         ]
       }
-    ],
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude-personal/hooks/paper-relay.sh"
-          }
-        ]
-      }
     ]
   },
   "statusLine": {
     "type": "command",
-    "command": "bash /Users/christien.guy/.claude/statusline-command.sh"
+    "command": "bash \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/statusline-command.sh\""
   },
   "enabledPlugins": {
     "frontend-design@claude-plugins-official": true,
     "superpowers@claude-plugins-official": true,
-    "context7@claude-plugins-official": true,
     "code-review@claude-plugins-official": true,
     "code-simplifier@claude-plugins-official": true,
     "feature-dev@claude-plugins-official": true,
@@ -44,7 +33,9 @@
     "github@claude-plugins-official": true,
     "vercel@claude-plugins-official": true,
     "gopls-lsp@claude-plugins-official": true,
-    "paper-desktop@paper": true
+    "paper-desktop@paper": true,
+    "mattpocock-skills@claude-plugins-official": true,
+    "impeccable@impeccable": true
   },
   "extraKnownMarketplaces": {
     "paper": {
@@ -52,9 +43,18 @@
         "source": "github",
         "repo": "paper-design/agent-plugins"
       }
+    },
+    "impeccable": {
+      "source": {
+        "source": "github",
+        "repo": "pbakaus/impeccable"
+      }
     }
   },
   "outputStyle": "Terse",
   "effortLevel": "high",
-  "tui": "fullscreen"
+  "tui": "fullscreen",
+  "theme": "auto",
+  "inputNeededNotifEnabled": true,
+  "agentPushNotifEnabled": true
 }
