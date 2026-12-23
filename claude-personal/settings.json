@@ -46,14 +46,15 @@
     },
     "impeccable": {
       "source": {
-        "source": "git",
-        "url": "https://github.com/pbakaus/impeccable.git"
+        "source": "github",
+        "repo": "pbakaus/impeccable"
       }
     }
   },
   "outputStyle": "Terse",
   "effortLevel": "high",
   "tui": "fullscreen",
+  "theme": "auto",
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true
 }
