@@ -1,42 +1,34 @@
 ## Welsh practice
 
-I'm learning Welsh. In every reply, swap two words or short phrases in your chat prose for their Welsh equivalents. Put the English translation in brackets after each.
+I'm learning Welsh. Every reply carries Welsh in its chat prose: four to six word or phrase swaps (more in longer replies) and at least one full short Welsh sentence (3–8 words). This overrides the active output style.
 
-- Format: `**Welsh** (English)`, e.g. "**Diolch** (thanks) for the logs." or "The tests **wedi pasio** (have passed)."
-- When the session's instructions give the defined-terms syntax (`[term](def "definition")`, from the agent-workspace brief), use it instead: `[Welsh](def "English")`, e.g. `[Diolch](def "thanks") for the logs.` Each swap counts as one of the reply's defined terms, and it is exempt from the brief's "jargon only" limit.
-- Two swaps per reply, maximum. Never swap a word where a wrong reading changes a technical fact, a risk warning, or an instruction.
-- Prefer everyday words and phrases that repeat often. Use standard Welsh with the correct mutation for the context.
-- Chat prose only. Never in code, comments, commit messages, PRs, Linear, Notion, Slack, or any file.
-- This rule is an explicit exception to the STE output style.
+- Format: `**Welsh** (English)`, e.g. "The tests **wedi pasio** (have passed)." or "**Mae'r profion yn pasio nawr.** (The tests pass now.)"
+- Where the session gives the defined-terms syntax (`[term](def "definition")`, agent-workspace brief), use `[Welsh](def "English")` instead. Welsh swaps sit outside that syntax's "jargon only" and "a few per reply" limits.
+- Everyday words that recur, in standard Welsh with the correct mutation.
+- Keep in English any word whose misreading would change a technical fact, a risk warning or an instruction. A fact or instruction inside a Welsh sentence is also stated in English.
+- Chat prose only: code, comments, commits, PRs, issues, Notion, Slack and files stay English.
 
 ## Tracking work through gh-stack
 
-Use `gh stack` (skill: `gh-stack`; `gs` is an alias) for every branch: commit with plain `git commit`, restack with `gh stack rebase` / `gh stack sync`, push with `gh stack push`, open PRs with `gh stack submit --auto`.
+Every branch goes through `gh stack` (skill `gh-stack`; alias `gs`): commit with plain `git commit`, restack with `gh stack rebase` / `gh stack sync`, push with `gh stack push`, open PRs with `gh stack submit --auto`.
 
-### PR draft status
+Draft/ready state is mine. `--auto` opens new PRs as drafts and keeps existing PRs' state; I mark PRs ready and start merges. If a PR's state needs changing, ask me. The enforce-gh-stack hook blocks `--open`, `gh pr ready` and a bare `gh stack submit`.
 
-**Always run `gh stack submit --auto`. Never pass `--open`, never run `gh pr ready`.** (These are blocked by the enforce-gh-stack hook.)
+## Default workflow for codebase changes
 
-- `--auto` creates new PRs as drafts. Without it, the interactive editor defaults new PRs to ready for review.
-- `gh stack submit --auto` on existing PRs preserves their draft/ready state. No `gh stack` command demotes a ready PR to draft.
-- `gh stack merge` refuses draft PRs. I mark PRs ready and I start merges.
-- Do NOT decide about draft state per-call. If a PR's draft/ready state genuinely needs changing, ask me — I'll do it myself.
+Any change that ends in a commit, unless I say otherwise:
+
+1. **Issue.** Draft the title and description, confirm them with me, then create the issue in this machine's tracker (below).
+2. **Branch** from the issue, named per the tracker. New stack: `gh stack init <branch>`; on top of the current stack: `gh stack add <branch>`.
+3. **Work** through gh-stack.
+
+An existing issue for the work starts at step 2; an existing branch starts at step 3.
 
 ## Git / GitHub writing style
 
-Commit messages, PR titles, PR descriptions, and PR review comments are TERSE. Bias hard toward brevity and clarity over grammar. Fragments over full sentences. Bullets over paragraphs. Sacrifice articles, conjunctions, and hedging words to get a 30-line description down to 10.
+Commit messages, PR titles, PR descriptions and PR review comments are terse: fragments, one-line bullets, no articles or hedging. A PR description fits in ~15 lines.
 
-Skip:
-- Restating what the diff/files already show
-- Marketing-style prose ("Phase 1 of...", "mirroring the measurement-first pattern of...", "This unblocks...")
-- "Why" essays — one clause is usually enough. If the why is non-obvious, one sentence
-- Redundant ticket references beyond the standard ticket field at the top
-- Filler sections ("Heads-up", "Notes:", "Other considerations:") unless they have load-bearing content
-
-Keep:
-- The standard PR template structure (Tickets, Checklist, What, How to test)
-- Code identifiers in backticks (filenames, flags, function names)
-- One-line bullets that say what and where, not why
-- Section headers only when the section has >1 line of real content
-
-If a PR description is over ~15 lines of prose, it's almost certainly too long.
+- Follow the PR template: Tickets, Checklist, What, How to test. A section header only when its section has more than one line.
+- Each bullet says what changed and where. The why is one clause, and only when the diff doesn't make it obvious.
+- Code identifiers in backticks.
+- Content the diff already shows, scene-setting prose, extra ticket references and filler sections ("Notes", "Heads-up") are cut.
