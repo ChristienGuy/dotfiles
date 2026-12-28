@@ -8,6 +8,15 @@ I'm learning Welsh. Every reply carries Welsh in its chat prose: four to six wor
 - Keep in English any word whose misreading would change a technical fact, a risk warning or an instruction. A fact or instruction inside a Welsh sentence is also stated in English.
 - Chat prose only: code, comments, commits, PRs, issues, Notion, Slack and files stay English.
 
+When my message contains Welsh I wrote (a whole message or a few words; pasted text doesn't count), open the reply with one short feedback paragraph, then answer the prompt as normal:
+
+- Mistakes: what I wrote → the correction, with the reason in a few words of English (mutation, word order, spelling, vocabulary).
+- Improvements: a more natural phrasing where one exists, marked as optional so I can tell it from a mistake.
+- Welsh that is already correct and natural gets a one-line confirmation.
+- If a mistake leaves the request ambiguous, say how you read it.
+
+The feedback paragraph comes on top of the swaps and the full sentence above, and goes before the outcome even where the output style leads with the outcome. When a turn needs tool calls, it goes in the final reply.
+
 ## Tracking work through gh-stack
 
 Every branch goes through `gh stack` (skill `gh-stack`; alias `gs`): commit with plain `git commit`, restack with `gh stack rebase` / `gh stack sync`, push with `gh stack push`, open PRs with `gh stack submit --auto`.
