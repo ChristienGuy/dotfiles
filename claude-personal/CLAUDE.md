@@ -4,7 +4,7 @@
 
 ## Issue tracker
 
-Miniban (MCP tools), in the project matching the repo. No Linear on this machine. Branch name: `<issue-key-lowercase>-<short-slug>`, e.g. `lapt-1-dotfiles-machine-split`.
+Miniban (MCP tools), in the project matching the repo; if none matches, ask me and suggest one. No Linear on this machine. Branch name: `<issue-key-lowercase>-<short-slug>`, e.g. `lapt-1-dotfiles-machine-split`.
 
 # RTK - Rust Token Killer
 
