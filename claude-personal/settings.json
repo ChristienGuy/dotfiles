@@ -26,7 +26,6 @@
   },
   "enabledPlugins": {
     "frontend-design@claude-plugins-official": true,
-    "superpowers@claude-plugins-official": true,
     "code-review@claude-plugins-official": true,
     "code-simplifier@claude-plugins-official": true,
     "feature-dev@claude-plugins-official": true,
@@ -39,7 +38,9 @@
     "gopls-lsp@claude-plugins-official": true,
     "paper-desktop@paper": true,
     "mattpocock-skills@claude-plugins-official": true,
-    "impeccable@impeccable": true
+    "impeccable@impeccable": true,
+    "mole@mole": true,
+    "pstack@cursor-plugins": true
   },
   "extraKnownMarketplaces": {
     "paper": {
@@ -52,6 +53,18 @@
       "source": {
         "source": "github",
         "repo": "pbakaus/impeccable"
+      }
+    },
+    "mole": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/tw93/Mole.git"
+      }
+    },
+    "cursor-plugins": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/cursor/plugins.git"
       }
     }
   },
